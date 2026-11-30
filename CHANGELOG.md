@@ -4,6 +4,7 @@
 
 ### Breaking changes
 
+- Requires Ruby 3.3 or later, the oldest Ruby that is not end of life.
 - `expect` raises `Mocoso::ExpectationError` when the expected method is never called.
 - `expect` raises `KeyError` before running the block when the `:return` option is missing.
 
