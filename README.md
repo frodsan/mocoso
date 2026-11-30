@@ -1,106 +1,42 @@
-Mocoso [![CI](https://github.com/frodsan/mocoso/actions/workflows/ci.yml/badge.svg)](https://github.com/frodsan/mocoso/actions/workflows/ci.yml)
-======
+# Mocoso [![CI](https://github.com/frodsan/mocoso/actions/workflows/ci.yml/badge.svg)](https://github.com/frodsan/mocoso/actions/workflows/ci.yml)
 
-Yet Another Simple Stub & Mock library. This is inspired by
-[Minitest::Mock][minitest] and [Override][override].
+A Ruby stub and mock library in 25 lines of code.
 
-Description
------------
+The whole library is [`lib/mocoso.rb`](lib/mocoso.rb). Read it first, it takes a minute.
 
-Mocoso meets the following criteria:
-
-* Simplicity.
-* Always restore stubbed methods to their original implementations.
-* Doesn't allow to stub or mock undefined methods.
-* Doesn't monkey-patch any class or object.
-* Test-framework agnostic. No integration code.
-
-Installation
-------------
-
-Add this line to your application's Gemfile:
+## Usage
 
 ```ruby
-gem "mocoso"
-```
-
-And then execute:
-
-```
-$ bundle
-```
-
-Or install it yourself as:
-
-```
-$ gem install mocoso
-```
-
-Usage
------
-
-A quick example (uses [Cutest][cutest]):
-
-```ruby
-require "cutest"
 require "mocoso"
 
 include Mocoso
 
-test "mocking a class method" do
-  user = User.new
+user = User.new
 
-  expect(User, :find, with: [1], return: user) do
-    assert_equal user, User.find(1)
-  end
-
-  assert_equal nil, User.find(1)
+stub(user, :valid?, true) do
+  user.valid? # => true
 end
 
-test "stubbing an instance method" do
-  user = User.new
+user.valid? # => false
 
-  stub(user, :valid?, true) do
-    assert user.valid?
-  end
-
-  assert !user.valid?
+expect(User, :find, with: [1], return: user) do
+  User.find(1) # => user
+  User.find(2) # => raises Mocoso::ExpectationError, "Expected [1], got [2]"
 end
 ```
 
-Check [Official Documentation][docs] for more details.
+A stubbed value that responds to `call` runs with the method's arguments:
 
-Contributing
-------------
-
-Fork the project with:
-
-```
-$ git clone git@github.com:frodsan/mocoso.git
+```ruby
+stub(user, :name, ->(prefix) { "#{prefix} Jane" }) do
+  user.name("Dr.") # => "Dr. Jane"
+end
 ```
 
-To install dependencies, use:
+## How it works
 
-```
-$ bundle install
-```
-
-To run the test suite, do:
-
-```
-$ bundle exec rake test
-```
-
-For bug reports and pull requests use [GitHub][issues].
-
-License
--------
-
-Mocoso is released under the [MIT License][mit].
-
-[docs]: https://rubydoc.info/gems/mocoso
-[cutest]: https://github.com/djanowski/cutest/
-[issues]: https://github.com/frodsan/mocoso/issues
-[minitest]: https://github.com/seattlerb/minitest/
-[mit]: https://opensource.org/licenses/MIT
-[override]: https://github.com/soveran/override/
+- `stub` saves the original method as a `Method` object, then defines the replacement on the object's singleton class. Only that object changes. No class is reopened and nothing global is patched.
+- An `ensure` block puts the original method back, even when the block raises.
+- `object.method(name)` raises `NameError` for a method the object does not have, so you cannot stub a method that does not exist.
+- `expect` is `stub` with a lambda that compares the arguments to `with:` and raises `ExpectationError` when they differ. `with:` defaults to no arguments.
+- It works with any test framework, because it only needs a block.
