@@ -10,6 +10,8 @@ Gem::Specification.new do |s|
   s.homepage    = "https://github.com/frodsan/mocoso"
   s.license     = "MIT"
 
+  s.required_ruby_version = ">= 3.3"
+
   s.metadata = {
     "source_code_uri" => "https://github.com/frodsan/mocoso",
     "changelog_uri" => "https://github.com/frodsan/mocoso/blob/master/CHANGELOG.md",
