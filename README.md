@@ -1,4 +1,4 @@
-Mocoso [![Build Status](https://travis-ci.org/frodsan/mocoso.svg)](https://travis-ci.org/frodsan/mocoso)
+Mocoso [![CI](https://github.com/frodsan/mocoso/actions/workflows/ci.yml/badge.svg)](https://github.com/frodsan/mocoso/actions/workflows/ci.yml)
 ======
 
 Yet Another Simple Stub & Mock library. This is inspired by
@@ -88,7 +88,7 @@ $ bundle install
 To run the test suite, do:
 
 ```
-$ rake test
+$ bundle exec rake test
 ```
 
 For bug reports and pull requests use [GitHub][issues].
@@ -98,9 +98,9 @@ License
 
 Mocoso is released under the [MIT License][mit].
 
-[docs]: http://rubydoc.info/github/harmoni/mocoso/
+[docs]: https://rubydoc.info/gems/mocoso
 [cutest]: https://github.com/djanowski/cutest/
 [issues]: https://github.com/frodsan/mocoso/issues
 [minitest]: https://github.com/seattlerb/minitest/
-[mit]: http://www.opensource.org/licenses/MIT
+[mit]: https://opensource.org/licenses/MIT
 [override]: https://github.com/soveran/override/
