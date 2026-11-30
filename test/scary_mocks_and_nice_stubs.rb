@@ -17,8 +17,22 @@ class Subject
     value
   end
 
+  def kw(value:)
+    value
+  end
+
+  def each_item
+    yield "item"
+  end
+
   def self.foo
     "foo"
+  end
+
+  private
+
+  def secret
+    "secret"
   end
 end
 
@@ -87,6 +101,7 @@ end
 test "raises an error if expectation are not met" do |subject|
   expect(subject, :baz, with: ["value"], return: "result") do
     assert_raise(Mocoso::ExpectationError) { subject.baz("another") }
+    subject.baz("value")
   end
 end
 
@@ -105,4 +120,55 @@ test "expectation with multiple arguments" do |subject|
   ) do
     assert_equal "new foo", subject.foo("new foo", optional: true)
   end
+end
+
+test "stubs method with a callable object that takes keyword arguments" do |subject|
+  stub(subject, :kw, ->(value:) { "new #{value}" }) do
+    assert_equal "new foo", subject.kw(value: "foo")
+  end
+
+  assert_equal "foo", subject.kw(value: "foo")
+end
+
+test "passes the block to the callable object" do |subject|
+  stub(subject, :each_item, ->(&block) { block.call("new item") }) do
+    assert_equal "new item", subject.each_item { |item| item }
+  end
+
+  assert_equal "item", subject.each_item { |item| item }
+end
+
+test "leaves no singleton methods behind" do |subject|
+  stub(subject, :foo, "new foo") {}
+
+  assert_equal [], subject.singleton_methods
+end
+
+test "keeps private methods private" do |subject|
+  stub(subject, :secret, "new secret") {}
+
+  assert !subject.respond_to?(:secret)
+end
+
+test "raises the original error if object not respond to the given method" do |subject|
+  error = assert_raise(NameError) { stub(subject, :nan, nil) }
+
+  assert error.message.include?("Subject")
+end
+
+test "raises an error if expectation is never called" do |subject|
+  assert_raise(Mocoso::ExpectationError) do
+    expect(subject, :foo, return: "new foo") {}
+  end
+end
+
+test "raises an error before the block runs if return option is missing" do |subject|
+  ran = false
+
+  assert_raise(KeyError) { expect(subject, :foo, with: []) { ran = true } }
+  assert !ran
+end
+
+test "expectation returns the block result" do |subject|
+  assert_equal "block", expect(subject, :foo, return: "new foo") { subject.foo && "block" }
 end

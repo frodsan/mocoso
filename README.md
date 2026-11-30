@@ -1,6 +1,6 @@
 # Mocoso [![CI](https://github.com/frodsan/mocoso/actions/workflows/ci.yml/badge.svg)](https://github.com/frodsan/mocoso/actions/workflows/ci.yml)
 
-A Ruby stub and mock library in [25 lines of code](lib/mocoso.rb).
+A Ruby stub and mock library in [30 lines of code](lib/mocoso.rb).
 
 ## Usage
 
@@ -34,7 +34,7 @@ end
 ## What it does
 
 - **Stubs**: `stub` replaces a method on one object for the length of a block, then puts the original back, even when the block raises.
-- **Mocks**: `expect` works like `stub`, but raises `ExpectationError` if the method is called with arguments other than `with:`. Leave out `with:` to expect no arguments.
+- **Mocks**: `expect` works like `stub`, but raises `ExpectationError` if the method is called with arguments other than `with:`, or never called. Leave out `with:` to expect no arguments.
 - **No monkey patching**: the replacement lives on the object's singleton class. No class is reopened and nothing global is patched.
 - **Any test framework**: it only needs a block.
 
