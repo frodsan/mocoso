@@ -36,5 +36,5 @@ end
 ## How it works
 
 - `stub` saves the original method as a `Method` object, then defines the replacement on the object's singleton class. An `ensure` block puts the original back, even when the block raises. Only that object changes. No class is reopened and nothing global is patched.
-- `expect` is `stub` with a lambda that compares the arguments to `with:` and raises `ExpectationError` when they differ. `with:` defaults to no arguments.
+- `expect` works like `stub`, but raises `ExpectationError` if the method is called with arguments other than `with:`. Leave out `with:` to expect no arguments.
 - It works with any test framework, because it only needs a block.
