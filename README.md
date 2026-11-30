@@ -38,3 +38,7 @@ end
 - `stub` saves the original method as a `Method` object, then defines the replacement on the object's singleton class. An `ensure` block puts the original back, even when the block raises. Only that object changes. No class is reopened and nothing global is patched.
 - `expect` works like `stub`, but raises `ExpectationError` if the method is called with arguments other than `with:`. Leave out `with:` to expect no arguments.
 - It works with any test framework, because it only needs a block.
+
+## Why
+
+I wrote Mocoso to find out how small a stub and mock library could be in Ruby. It uses only what the language already has: singleton classes, `Method` objects, `define_method` and `ensure`.
