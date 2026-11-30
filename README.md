@@ -1,8 +1,6 @@
 # Mocoso [![CI](https://github.com/frodsan/mocoso/actions/workflows/ci.yml/badge.svg)](https://github.com/frodsan/mocoso/actions/workflows/ci.yml)
 
-A Ruby stub and mock library in 25 lines of code.
-
-The whole library is [`lib/mocoso.rb`](lib/mocoso.rb). Read it first, it takes a minute.
+A Ruby stub and mock library in [25 lines of code](lib/mocoso.rb).
 
 ## Usage
 
