@@ -39,4 +39,4 @@ end
 
 ## Why
 
-I wrote Mocoso to see how little Ruby code it takes to write a stub and mock library. It uses only what the language already has: singleton classes, `Method` objects, `define_method` and `ensure`.
+I wrote Mocoso to see how little Ruby code it takes to write a stub and mock library.
